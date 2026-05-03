@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tmp/
+Disallow: /uploads/
+
+Sitemap: https://gmcstudio.co.ke/sitemap.xml

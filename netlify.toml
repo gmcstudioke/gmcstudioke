@@ -1,0 +1,55 @@
+# Netlify configuration — GMC Studio website
+
+[build]
+  publish = "."
+  # No build step — static site (HTML + JSX transpiled in-browser by Babel)
+
+# Asset caching — long for hashed assets, short for HTML
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/src/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Security headers — applied site-wide
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Clickjacking protection
+    X-Frame-Options = "SAMEORIGIN"
+    # MIME sniffing protection
+    X-Content-Type-Options = "nosniff"
+    # Referrer policy — privacy-first
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    # Force HTTPS for 2 years (HSTS)
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+    # Permissions policy — disable APIs we don't use
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    # XSS protection (legacy browsers)
+    X-XSS-Protection = "1; mode=block"
+    # Cross-origin isolation
+    Cross-Origin-Opener-Policy = "same-origin"
+    # Content Security Policy — allows the CDNs we actually use
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' mailto: https://wa.me;"
+
+# Pretty-URL routing — drop .html
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+# Force HTTPS (Netlify usually does this automatically, but explicit is good)
+[[redirects]]
+  from = "http://gmcstudio.co.ke/*"
+  to = "https://gmcstudio.co.ke/:splat"
+  status = 301
+  force = true
